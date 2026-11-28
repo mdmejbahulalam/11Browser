@@ -412,6 +412,14 @@ impl Client {
                         body = None;
                         headers.retain(|(k, _)| !k.eq_ignore_ascii_case("content-type"));
                     }
+                    // Never forward caller credentials to another origin.
+                    if next.origin() != url.origin() {
+                        headers.retain(|(k, _)| {
+                            !(k.eq_ignore_ascii_case("authorization")
+                                || k.eq_ignore_ascii_case("proxy-authorization")
+                                || k.eq_ignore_ascii_case("cookie"))
+                        });
+                    }
                     visited.push(std::mem::replace(&mut url, next));
                     continue;
                 }
