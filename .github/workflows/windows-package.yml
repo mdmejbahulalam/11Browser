@@ -44,18 +44,27 @@ jobs:
       - name: Verify checksum, extract, run the gate
         shell: pwsh
         run: |
-          $want = (Get-Content dl\SHA256SUMS).Split(" ")[0]
-          $got = (Get-FileHash dl\11browser-windows-x64.zip -Algorithm SHA256).Hash.ToLower()
-          if ($want -ne $got) { throw "checksum mismatch" }
-          Expand-Archive dl\11browser-windows-x64.zip C:\11browser
-          $env:Path = "C:	browser;$env:Path"
-          Get-ChildItem C:	browser | Out-Host
-          11browser --help | Select-Object -First 5 | Out-Host
-          "exit help: $LASTEXITCODE"
-          $out = (11browser fetch https://example.com --dump text 2>&1 | Out-String)
-          "exit fetch: $LASTEXITCODE"
-          Write-Host $out
-          if ($out -notmatch "Example Domain") { throw "gate failed: no page text" }
-          $js = (11browser fetch https://example.com --eval "document.title" 2>&1 | Out-String)
-          Write-Host $js
-          if ($js -notmatch "Example Domain") { throw "gate failed: --eval" }
+          $log = New-Object System.Collections.ArrayList
+          try {
+            $want = (Get-Content dl\SHA256SUMS).Split(" ")[0]
+            $got = (Get-FileHash dl	browser-windows-x64.zip -Algorithm SHA256).Hash.ToLower()
+            [void]$log.Add("sums want=$want got=$got")
+            if ($want -ne $got) { throw "checksum mismatch" }
+            Expand-Archive dl	browser-windows-x64.zip C:	browser
+            [void]$log.Add((Get-ChildItem C:	browser | Out-String))
+            $env:Path = "C:	browser;$env:Path"
+            $v = (& C:	browser	browser.exe --version 2>&1 | Out-String)
+            [void]$log.Add("version exit=$LASTEXITCODE $v")
+            $out = (& C:	browser	browser.exe fetch https://example.com --dump text 2>&1 | Out-String)
+            [void]$log.Add("fetch exit=$LASTEXITCODE $out")
+            if ($out -notmatch "Example Domain") { throw "gate failed: no page text" }
+            $js = (& C:	browser	browser.exe fetch https://example.com --eval "document.title" 2>&1 | Out-String)
+            [void]$log.Add("eval exit=$LASTEXITCODE $js")
+            if ($js -notmatch "Example Domain") { throw "gate failed: --eval" }
+          } catch {
+            [void]$log.Add("ERR: $_")
+            $m = ($log -join "`n") -replace "%","%25" -replace "`r","" -replace "`n","%0A"
+            Write-Host "::error::$m"
+            exit 1
+          }
+          Write-Host ($log -join "`n")
