@@ -1,0 +1,9 @@
+{
+  "name": "eleven-puppeteer-compat",
+  "private": true,
+  "type": "module",
+  "description": "Compatibility check: real puppeteer-core driving 11browser over CDP",
+  "dependencies": {
+    "puppeteer-core": "25.19.0"
+  }
+}

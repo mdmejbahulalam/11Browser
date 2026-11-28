@@ -1,0 +1,57 @@
+name: windows-package
+# Builds the Windows zip, then installs it on a SECOND, fresh runner that has
+# only the zip (no checkout, no build step) and runs the M8 gate:
+#   11browser fetch https://example.com --dump text
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+env:
+  CARGO_INCREMENTAL: "0"
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Package
+        shell: pwsh
+        run: |
+          cargo build --profile release-dist -p eleven-cli
+          New-Item -ItemType Directory dist | Out-Null
+          New-Item -ItemType Directory stage | Out-Null
+          Copy-Item target\release-dist\11browser.exe, LICENSE, README.md stage
+          Compress-Archive stage\* dist\11browser-windows-x64.zip
+          $h = (Get-FileHash dist\11browser-windows-x64.zip -Algorithm SHA256).Hash.ToLower()
+          "$h  11browser-windows-x64.zip" | Set-Content dist\SHA256SUMS -Encoding ascii
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-zip
+          path: dist/*
+
+  clean-install:
+    needs: build
+    runs-on: windows-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows-zip
+          path: dl
+      - name: Verify checksum, extract, run the gate
+        shell: pwsh
+        run: |
+          $want = (Get-Content dl\SHA256SUMS).Split(" ")[0]
+          $got = (Get-FileHash dl\11browser-windows-x64.zip -Algorithm SHA256).Hash.ToLower()
+          if ($want -ne $got) { throw "checksum mismatch" }
+          Expand-Archive dl\11browser-windows-x64.zip C:\11browser
+          $env:Path = "C:\11browser;$env:Path"
+          11browser --version
+          $out = 11browser fetch https://example.com --dump text 2>$null | Out-String
+          Write-Host $out
+          if ($out -notmatch "Example Domain") { throw "gate failed: no page text" }
+          $js = 11browser fetch -q https://example.com --eval "document.title" | Out-String
+          if ($js -notmatch "Example Domain") { throw "gate failed: --eval" }

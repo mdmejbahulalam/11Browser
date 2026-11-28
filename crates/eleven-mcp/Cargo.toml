@@ -1,0 +1,23 @@
+[package]
+name = "eleven-mcp"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+eleven-cdp = { path = "../eleven-cdp" }
+eleven-net = { path = "../eleven-net" }
+serde_json = "1"
+tokio = { version = "1.54.1", features = ["rt", "time"] }
+
+[features]
+render = ["eleven-cdp/render"]
+stealth = ["eleven-cdp/stealth"]
+
+[dev-dependencies]
+test-support = { path = "../test-support" }
+tokio = { version = "1.54.1", features = ["rt-multi-thread", "macros", "net", "time"] }
+
+[lints]
+workspace = true

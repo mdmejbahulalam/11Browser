@@ -1,0 +1,17 @@
+[package]
+name = "eleven"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Embeddable 11Browser: Browser, Page, Element, CookieStore"
+
+[dependencies]
+eleven-browser = { path = "../eleven-browser" }
+
+[features]
+render = ["eleven-browser/render"]
+stealth = ["eleven-browser/stealth"]
+
+[lints]
+workspace = true

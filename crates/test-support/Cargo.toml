@@ -1,0 +1,13 @@
+[package]
+name = "test-support"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+flate2 = "1.1.11"
+tokio = { version = "1.54.1", features = ["net", "rt", "io-util", "macros", "time", "sync"] }
+
+[lints]
+workspace = true

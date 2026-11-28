@@ -1,0 +1,40 @@
+{
+  "_comment": "Every repro must render nonblank and deterministic. A layout check carries the M5 stage (eleven_render::STAGE) at which it becomes testable; until then the runner counts it as pending, not passed. rect is [x, y, width, height] in CSS pixels.",
+  "repros": [
+    { "file": "basic.html", "viewport": [800, 600], "style": [
+      { "selector": "#title", "props": { "display": "block", "font-size": "32px", "font-weight": "700", "margin-top": "21.44px" } },
+      { "selector": "li", "props": { "display": "list-item", "margin-top": "0px" } },
+      { "selector": "title", "props": { "display": "none" } }
+    ], "layout": [
+      { "selector": "#title", "stage": 4, "rect": [8, 21, 784, 37] }
+    ] },
+    { "file": "basic.html", "viewport": [320, 480] },
+    { "file": "form.html", "viewport": [800, 600], "layout": [
+      { "selector": "#f", "stage": 6, "rect": [8, 8, 784, 21] }
+    ] },
+    { "file": "layout.html", "viewport": [800, 600], "layout": [
+      { "selector": "#box", "stage": 3, "rect": [20, 10, 214, 64] },
+      { "selector": "#pc", "stage": 3, "rect": [0, 74, 400, 30] },
+      { "selector": "#bb", "stage": 3, "rect": [0, 104, 100, 40] },
+      { "selector": "#row", "stage": 3, "rect": [0, 144, 400, 60] },
+      { "selector": "#a", "stage": 3, "rect": [0, 144, 100, 60] },
+      { "selector": "#b", "stage": 3, "rect": [110, 144, 230, 60] },
+      { "selector": "#c", "stage": 3, "rect": [350, 144, 50, 60] },
+      { "selector": "#g1", "stage": 3, "rect": [0, 204, 100, 20] },
+      { "selector": "#g2", "stage": 3, "rect": [100, 204, 100, 20] },
+      { "selector": "#g3", "stage": 3, "rect": [200, 204, 200, 20] },
+      { "selector": "#hidden", "stage": 3, "absent": true }
+    ] },
+    { "file": "table.html", "viewport": [400, 200], "layout": [
+      { "selector": "#r1", "stage": 7, "rect": [0, 0, 300, 20] },
+      { "selector": "#c4", "stage": 7, "rect": [0, 20, 200, 20] },
+      { "selector": "#c5", "stage": 7, "rect": [200, 20, 100, 20] },
+      { "selector": "#clip", "stage": 7, "rect": [0, 40, 60, 30] }
+    ] },
+    { "file": "svg.html", "viewport": [200, 120], "layout": [
+      { "selector": "#s", "stage": 8, "rect": [0, 0, 100, 50] },
+      { "selector": "#c", "stage": 8, "rect": [0, 50, 80, 40] }
+    ] },
+    { "file": "empty.html", "viewport": [800, 600], "blank": true }
+  ]
+}

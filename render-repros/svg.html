@@ -1,0 +1,14 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>body{margin:0}svg,canvas{display:block}</style>
+<svg id="s" width="100" height="50" viewBox="0 0 10 5">
+  <rect width="5" height="5" fill="#d33"/>
+  <circle cx="7.5" cy="2.5" r="2" fill="#36c"/>
+  <path d="M0 5 L10 0" stroke="#000" stroke-width="0.2"/>
+</svg>
+<canvas id="c" width="80" height="40"></canvas>
+<script>
+const x = document.getElementById('c').getContext('2d');
+x.fillStyle = '#2a2'; x.fillRect(0, 0, 80, 40);
+x.strokeStyle = '#fff'; x.lineWidth = 4; x.beginPath(); x.arc(40, 20, 12, 0, Math.PI * 2); x.stroke();
+</script>

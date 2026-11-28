@@ -1,0 +1,13 @@
+<!doctype html>
+<title>Table and paint</title>
+<style>
+body { margin: 0 }
+table { width: 300px; border-spacing: 0 }
+td { height: 20px; padding: 0; background: #def }
+#r1 td { width: 100px }
+#clip { width: 60px; height: 30px; overflow: hidden; border-radius: 6px; background: #fed; box-shadow: 4px 4px #888 }
+#clip div { width: 200px; height: 200px; background: #c33 }
+</style>
+<table><tr id="r1"><td id="c1">a</td><td id="c2">b</td><td id="c3">c</td></tr>
+<tr id="r2"><td id="c4" colspan="2">wide</td><td id="c5">d</td></tr></table>
+<div id="clip"><div></div></div>

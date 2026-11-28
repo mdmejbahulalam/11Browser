@@ -1,0 +1,19 @@
+[package]
+name = "eleven-render"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+cosmic-text = { version = "0.17.0", default-features = false, features = ["std", "swash"] }
+eleven-dom = { path = "../eleven-dom" }
+miniz_oxide = { version = "0.8", default-features = false }
+taffy = { version = "0.16.0", default-features = false, features = ["std", "taffy_tree", "block_layout", "float_layout", "flexbox", "grid", "content_size"] }
+serde_json = "1"
+thiserror.workspace = true
+tiny-skia = "0.12.0"
+image = { version = "0.25", default-features = false, features = ["jpeg", "gif", "webp"] }
+
+[lints]
+workspace = true

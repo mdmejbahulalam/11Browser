@@ -1,0 +1,14 @@
+[package]
+name = "eleven-ssrf"
+description = "Shared URL and IP validation (SSRF guard) for 11Browser"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+thiserror.workspace = true
+url.workspace = true
+
+[lints]
+workspace = true

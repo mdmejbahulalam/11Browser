@@ -1,0 +1,33 @@
+[workspace]
+resolver = "2"
+members = ["crates/eleven-ssrf", "crates/eleven-dom", "crates/eleven-net", "crates/eleven-js", "crates/eleven-cdp", "crates/eleven-mcp", "crates/eleven-browser", "crates/eleven","crates/eleven-cli", "crates/eleven-render", "crates/test-support"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+rust-version = "1.85"
+
+[workspace.dependencies]
+thiserror = "2"
+url = "2"
+
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+
+[workspace.lints.clippy]
+unwrap_used = "warn"
+expect_used = "warn"
+
+[profile.release]
+panic = "unwind"
+
+# Distribution builds: small, LTO, stripped. panic stays "unwind": the engine
+# relies on catch_unwind around every Rust op called from JS.
+[profile.release-dist]
+inherits = "release"
+opt-level = "s"
+lto = "fat"
+codegen-units = 1
+strip = "symbols"
+panic = "unwind"

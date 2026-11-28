@@ -1,0 +1,7 @@
+{
+  "name": "eleven-playwright-compat",
+  "private": true,
+  "type": "module",
+  "description": "Compatibility check: real playwright-core connectOverCDP to 11browser",
+  "dependencies": { "playwright-core": "1.65.1" }
+}

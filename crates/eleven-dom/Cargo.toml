@@ -1,0 +1,18 @@
+[package]
+name = "eleven-dom"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+cssparser = "0.38.0"
+html5ever = "0.40.1"
+markup5ever = "0.40.0"
+precomputed-hash = "0.1.1"
+selectors = "0.43.0"
+thiserror.workspace = true
+url.workspace = true
+
+[lints]
+workspace = true
