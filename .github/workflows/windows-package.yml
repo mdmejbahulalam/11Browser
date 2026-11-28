@@ -1,7 +1,7 @@
 name: windows-package
 # Builds the Windows zip, then installs it on a SECOND, fresh runner that has
 # only the zip (no checkout, no build step) and runs the M8 gate:
-#   11browser fetch https://example.com --dump text
+#   11browser fetch https://example.com --dump text (paragraph) and --eval document.title
 on:
   push:
     branches: [main]
@@ -57,7 +57,7 @@ jobs:
             [void]$log.Add("version exit=$LASTEXITCODE $v")
             $out = (& C:/11browser/11browser.exe fetch https://example.com --dump text 2>&1 | Out-String)
             [void]$log.Add("fetch exit=$LASTEXITCODE $out")
-            if ($out -notmatch "Example Domain") { throw "gate failed: no page text" }
+            if ($out -notmatch "documentation examples") { throw "gate failed: no page text" }
             $js = (& C:/11browser/11browser.exe fetch https://example.com --eval "document.title" 2>&1 | Out-String)
             [void]$log.Add("eval exit=$LASTEXITCODE $js")
             if ($js -notmatch "Example Domain") { throw "gate failed: --eval" }

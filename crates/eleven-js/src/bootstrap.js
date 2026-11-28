@@ -586,6 +586,40 @@
         this.appendChild(typeof n === "string" ? document.createTextNode(n) : n);
       }
     }
+    prepend(...nodes) {
+      const first = this.firstChild;
+      for (const n of nodes) {
+        this.insertBefore(typeof n === "string" ? document.createTextNode(n) : n, first);
+      }
+    }
+    before(...nodes) {
+      const p = this.parentNode;
+      if (!p) return;
+      for (const n of nodes) {
+        p.insertBefore(typeof n === "string" ? document.createTextNode(n) : n, this);
+      }
+    }
+    after(...nodes) {
+      const p = this.parentNode;
+      if (!p) return;
+      const next = this.nextSibling;
+      for (const n of nodes) {
+        p.insertBefore(typeof n === "string" ? document.createTextNode(n) : n, next);
+      }
+    }
+    replaceWith(...nodes) {
+      const p = this.parentNode;
+      if (!p) return;
+      const next = this.nextSibling;
+      p.removeChild(this);
+      for (const n of nodes) {
+        p.insertBefore(typeof n === "string" ? document.createTextNode(n) : n, next);
+      }
+    }
+    replaceChildren(...nodes) {
+      while (this.firstChild) this.removeChild(this.firstChild);
+      this.append(...nodes);
+    }
   }
   Object.assign(Element.prototype, ParentNode);
   defineFrameProps();
