@@ -47,18 +47,18 @@ jobs:
           $log = New-Object System.Collections.ArrayList
           try {
             $want = (Get-Content dl\SHA256SUMS).Split(" ")[0]
-            $got = (Get-FileHash dl	browser-windows-x64.zip -Algorithm SHA256).Hash.ToLower()
+            $got = (Get-FileHash dl/11browser-windows-x64.zip -Algorithm SHA256).Hash.ToLower()
             [void]$log.Add("sums want=$want got=$got")
             if ($want -ne $got) { throw "checksum mismatch" }
-            Expand-Archive dl	browser-windows-x64.zip C:	browser
-            [void]$log.Add((Get-ChildItem C:	browser | Out-String))
-            $env:Path = "C:	browser;$env:Path"
-            $v = (& C:	browser	browser.exe --version 2>&1 | Out-String)
+            Expand-Archive dl/11browser-windows-x64.zip C:/11browser
+            [void]$log.Add((Get-ChildItem C:/11browser | Out-String))
+            $env:Path = "C:/11browser;$env:Path"
+            $v = (& C:/11browser/11browser.exe --version 2>&1 | Out-String)
             [void]$log.Add("version exit=$LASTEXITCODE $v")
-            $out = (& C:	browser	browser.exe fetch https://example.com --dump text 2>&1 | Out-String)
+            $out = (& C:/11browser/11browser.exe fetch https://example.com --dump text 2>&1 | Out-String)
             [void]$log.Add("fetch exit=$LASTEXITCODE $out")
             if ($out -notmatch "Example Domain") { throw "gate failed: no page text" }
-            $js = (& C:	browser	browser.exe fetch https://example.com --eval "document.title" 2>&1 | Out-String)
+            $js = (& C:/11browser/11browser.exe fetch https://example.com --eval "document.title" 2>&1 | Out-String)
             [void]$log.Add("eval exit=$LASTEXITCODE $js")
             if ($js -notmatch "Example Domain") { throw "gate failed: --eval" }
           } catch {
