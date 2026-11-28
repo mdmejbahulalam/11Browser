@@ -48,10 +48,14 @@ jobs:
           $got = (Get-FileHash dl\11browser-windows-x64.zip -Algorithm SHA256).Hash.ToLower()
           if ($want -ne $got) { throw "checksum mismatch" }
           Expand-Archive dl\11browser-windows-x64.zip C:\11browser
-          $env:Path = "C:\11browser;$env:Path"
-          11browser --version
-          $out = 11browser fetch https://example.com --dump text 2>$null | Out-String
+          $env:Path = "C:	browser;$env:Path"
+          Get-ChildItem C:	browser | Out-Host
+          11browser --help | Select-Object -First 5 | Out-Host
+          "exit help: $LASTEXITCODE"
+          $out = (11browser fetch https://example.com --dump text 2>&1 | Out-String)
+          "exit fetch: $LASTEXITCODE"
           Write-Host $out
           if ($out -notmatch "Example Domain") { throw "gate failed: no page text" }
-          $js = 11browser fetch -q https://example.com --eval "document.title" | Out-String
+          $js = (11browser fetch https://example.com --eval "document.title" 2>&1 | Out-String)
+          Write-Host $js
           if ($js -notmatch "Example Domain") { throw "gate failed: --eval" }
